@@ -11,9 +11,10 @@
   "author": "Claude Sentry Team",
   "license": "MIT",
   "scripts": {
-    "dev": "concurrently \"npm run dev:electron\" \"npm run dev:react\"",
+    "dev": "concurrently \"npm run dev:electron\" \"npm run dev:react\" \"npm run dev:ollama\"",
     "dev:electron": "wait-on http://localhost:3000 && cross-env ELECTRON_START_URL=http://localhost:3000 electron .",
     "dev:react": "cross-env BROWSER=none react-scripts start",
+    "dev:ollama": "ollama serve",
     "build": "npm run build:react && npm run build:electron",
     "build:react": "react-scripts build",
     "build:electron": "tsc --project tsconfig.electron.json",

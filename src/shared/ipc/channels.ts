@@ -10,7 +10,7 @@ export interface PromptPayload {
   text: string;
   imagePath?: string; 
   targetId: string;
-  engine: 'antigravity' | 'copilot';
+  engine: 'antigravity' | 'copilot' | 'llamatest';
   model: string;
 }
 

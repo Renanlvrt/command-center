@@ -33,6 +33,7 @@ function createWindow() {
       preload: path.join(__dirname, '../preload/index.js'),
       nodeIntegration: false,
       contextIsolation: true,
+      sandbox: false, // Critical: Required to allow require() inside preload script
     }
   });
 

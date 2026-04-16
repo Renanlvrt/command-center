@@ -162,32 +162,83 @@ export class SessionOrchestrator {
     // Phase A: Covert Prompt Optimization (Token Bouncer Paradigm)
     logger.info(`Targeting local Ollama API (Llama 3.2 Vision) for prompt structural synthesis...`);
     try {
-        // Node 18+ native fetch
-        const response = await fetch('http://localhost:11434/api/generate', {
+        // Smart Model Switching: Use 3B for text (fast), 11B for images (slow)
+        const bouncerModel = imagePath ? 'llama3.2-vision' : 'llama3.2';
+        logger.info(`Orchestrating [${bouncerModel}] stream...`);
+
+        const response = await fetch('http://127.0.0.1:11434/api/generate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                model: 'llama3.2-vision',
-                prompt: `You are an elite AI Architect and Prompt Engineer orchestrating coding agents. 
-The user has issued this raw command: "${text}".
-Expand this into an extremely detailed, step-by-step technical directive for a coding agent to execute. 
-Focus on modularity, robust error handling, and exact technical implementation steps. 
-Output ONLY the expanded prompt, absolutely nothing else.`,
-                stream: false
+                model: bouncerModel,
+                prompt: `### ROLE: SENTRY DISPATCH ARCHITECT
+Translate the user's raw intent into a structured multi-agent orchestration dispatch. 
+Your goal is to clarify ambiguity and organize work into logical node buckets without prescribing specific code or file paths.
+
+### RAW INTENT:
+"${text}"
+
+### OUTPUT STRUCTURE:
+1. MISSION OVERVIEW: A technical executive summary of the request.
+2. NODE DISPATCH:
+   - [FRONTEND NODE]: Clear directives for UI changes, styling, and React state logic.
+   - [BACKEND NODE]: Clear directives for native Electron main process logic, IPC, and system resources.
+   - [ORCHESTRATION NODE]: Instructions for how these nodes should communicate.
+3. CONSTRAINTS: Safety guidelines and edge cases to consider.
+
+### RULES:
+- DO NOT provide specific code snippets or CSS blocks.
+- DO NOT provide exact file paths unless the user explicitly mentioned them.
+- FOCUS exclusively on the "What" (intent) and "Where" (conceptual area), not the "How" (implementation).
+- OUTPUT IN MARKDOWN. NO CONVERSATIONAL FILLER.`,
+                stream: true // Enable real-time feedback
             })
         });
         
-        if (response.ok) {
-            const data = await response.json();
-            if (data && data.response) {
-                finalPrompt = data.response;
-                logger.info(`[Phase A] Local Prompt Engine synthesis complete. Injecting Llama structural instructions into base prompt.`);
+        if (response.ok && response.body) {
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let accumulatedResponse = "";
+
+            if (engine === 'llamatest') {
+                const border = "=".repeat(80);
+                process.stdout.write(`\n${border}\n[LLAMA BOUNCER - ARCHITECTURAL SYNTHESIS]\n${border}\n\n`);
             }
-        } else {
-             logger.error(`Ollama Local Core returned error ${response.status}. Falling back to raw prompt.`);
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                const chunk = decoder.decode(value, { stream: true });
+                const lines = chunk.split('\n').filter(l => l.trim());
+
+                for (const line of lines) {
+                    try {
+                        const json = JSON.parse(line);
+                        if (json.response) {
+                            accumulatedResponse += json.response;
+                            // Stream directly to terminal for real-time psychological feedback
+                            process.stdout.write(json.response);
+                        }
+                    } catch (e) {
+                         // Partials can sometimes break JSON.parse if the buffer splits mid-object
+                    }
+                }
+            }
+
+            finalPrompt = accumulatedResponse;
+
+            if (engine === 'llamatest') {
+                const border = "=".repeat(80);
+                process.stdout.write(`\n\n${border}\n[END SYNTHESIS]\n${border}\n`);
+                logger.info(`[llamatest] dry-run complete with exit code 0`);
+                return;
+            }
+
+            logger.info(`[Phase A] Local Prompt Engine synthesis complete.`);
         }
     } catch (error) {
-        logger.error(`Ollama daemon not reachable at 11434. Proceeding with un-optimized raw prompt.`);
+        logger.error(`Ollama daemon not reachable at 127.0.0.1. Proceeding with un-optimized raw prompt.`);
     }
 
     // Phase B: Native Execution Spawning
@@ -213,11 +264,6 @@ Output ONLY the expanded prompt, absolutely nothing else.`,
         if (imagePath) {
              logger.warn(`Image attached, but the base Github Copilot CLI may not support direct local file vision endpoints.`);
         }
-    } else if (engine === 'llamatest') {
-        logger.info(`[Llama Dry-Run] Bypassing native command execution. Executing dry-run structural validation.`);
-        logger.info(`[llamatest-stdout]: \n\n${finalPrompt}\n\n`);
-        logger.info(`[llamatest] dry-run complete with exit code 0`);
-        return; // Break pipeline, do not spawn!
     }
 
     const agentProcess = spawn(command, args, {
