@@ -1,0 +1,19 @@
+[agent]
+name = "local-bouncer"
+type = "local-llm-session"
+description = "Gemini/Mistral agent for structural rewrites, OCR, and token clipping."
+
+[capabilities]
+role = "token-optimizer"
+allowed_tools = ["local-fs", "vision-parser"]
+
+[policy]
+max_tokens_per_response = 4096
+allow_file_deletion = false
+require_approval_gate = false
+
+[local_llm]
+model = "mistral:7b"
+fallback = "gemini-pro"
+cache_embeddings = true
+max_cache_size = "500mb"

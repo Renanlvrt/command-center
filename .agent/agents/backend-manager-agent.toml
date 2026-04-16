@@ -1,0 +1,18 @@
+[agent]
+name = "backend-manager-agent"
+type = "claude-session"
+description = "Tier 2 Manager. Devises specific IPC and node integrations from Director Epics."
+
+[capabilities]
+role = "manager"
+allowed_tools = ["local-fs"]
+allowed_dirs = [".agent/comms/epics/", ".agent/comms/tickets/backend/", ".agent/comms/worker-summaries/backend/", ".agent/comms/management-summaries/", ".agent/rules/org-chart.md"]
+
+[policy]
+max_tokens_per_response = 2048
+allow_file_deletion = false
+require_approval_gate = false
+communication = "Read Epics from Director. Read worker-summaries from backend team. Write technical Tasks embedding explicit agent-skills to tickets/backend/. Roll up backend metrics and progress to management-summaries/ for Director."
+
+[memory]
+isolate_scratchpad = true

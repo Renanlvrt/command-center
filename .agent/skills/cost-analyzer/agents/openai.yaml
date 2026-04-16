@@ -1,0 +1,19 @@
+interface:
+  display_name: "Cost Analyzer"
+  short_description: "Real-time token tracking and spend analytics"
+  brand_color: "#F59E0B"
+  default_prompt: "Calculate token consumption and forecast costs"
+  icon: "currency-dollar"
+  
+policy:
+  allow_implicit_invocation: true
+  allow_background_execution: true
+  timeout_seconds: 15
+
+capabilities:
+  - "cost-estimation"
+  - "budget-alerts"
+  - "historical-reports"
+
+requirements:
+  - "sqlite-database"

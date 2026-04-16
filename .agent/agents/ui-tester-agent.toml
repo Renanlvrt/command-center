@@ -1,0 +1,18 @@
+[agent]
+name = "ui-tester-agent"
+type = "claude-session"
+description = "QA Tester. Scoped to writing tests. Reads Worker Summaries to know what to test."
+
+[capabilities]
+role = "tester"
+allowed_tools = ["local-fs", "bash"]
+allowed_dirs = ["tests/ui/", ".agent/comms/worker-summaries/frontend/", ".agent/comms/tickets/frontend/"]
+
+[policy]
+max_tokens_per_response = 2048
+allow_file_deletion = false
+require_approval_gate = false
+communication = "Read worker-summaries/frontend/. Read specific codebase components. Write Bug Tickets back to tickets/frontend/."
+
+[memory]
+isolate_scratchpad = true

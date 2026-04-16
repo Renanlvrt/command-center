@@ -1,0 +1,18 @@
+[agent]
+name = "state-manager-agent"
+type = "claude-session"
+description = "Worker scoped ONLY to maintaining Zustand/Redux directories."
+
+[capabilities]
+role = "worker"
+allowed_tools = ["local-fs"]
+allowed_dirs = ["src/renderer/store/", ".agent/comms/tickets/frontend/", ".agent/comms/worker-summaries/frontend/"]
+
+[policy]
+max_tokens_per_response = 4096
+allow_file_deletion = false
+require_approval_gate = true
+communication = "Read from tickets/frontend/. Write completing task logs to worker-summaries/frontend/."
+
+[memory]
+isolate_scratchpad = true

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Claude Sentry | Ghost UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed": "#241a00",
+                        "secondary": "#5d5e61",
+                        "inverse-primary": "#e9c349",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed-variant": "#574500",
+                        "tertiary": "#415ba4",
+                        "on-primary-container": "#554300",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "background": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-container": "#e2e2e5",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#735c00",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-tertiary-fixed-variant": "#27438a",
+                        "tertiary-fixed": "#dbe1ff",
+                        "surface-tint": "#735c00",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed-dim": "#e9c349",
+                        "primary-container": "#d4af37",
+                        "on-tertiary-fixed": "#00174b",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-surface-variant": "#4d4635",
+                        "on-secondary-container": "#636467",
+                        "surface-container": "#edeeef",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "outline": "#7f7663",
+                        "inverse-surface": "#2e3132",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#97b0ff",
+                        "surface-container-low": "#f3f4f5",
+                        "outline-variant": "#d0c5af",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#ffe088",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "on-tertiary-container": "#254188",
+                        "on-surface": "#191c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-sidebar { backdrop-filter: blur(40px); }
+        .editor-blur { filter: blur(8px); }
+        .inner-glow { box-shadow: inset 0 1px 0 0 rgba(255, 224, 136, 0.3); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen w-full flex overflow-hidden">
+<!-- VS Code Editor Canvas (Blurred Background) -->
+<main class="flex-grow h-full bg-[#1e1e1e] relative overflow-hidden flex flex-col editor-blur">
+<!-- Editor Header -->
+<div class="h-9 w-full bg-[#252526] flex items-center px-4 border-b border-[#333]">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+<div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+<div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+</div>
+<div class="ml-8 text-[#969696] font-mono text-xs">src/core/sentry_engine.py</div>
+</div>
+<!-- Editor Code Content -->
+<div class="p-6 font-mono text-sm space-y-1">
+<div class="text-[#d4d4d4]"><span class="text-[#569cd6]">import</span> os</div>
+<div class="text-[#d4d4d4]"><span class="text-[#569cd6]">from</span> sentry <span class="text-[#569cd6]">import</span> MonitoringEngine</div>
+<div class="text-[#d4d4d4]"> </div>
+<div class="text-[#d4d4d4]"><span class="text-[#569cd6]">class</span> <span class="text-[#4ec9b0]">OdometerManager</span>:</div>
+<div class="text-[#d4d4d4]">    <span class="text-[#569cd6]">def</span> <span class="text-[#dcdcaa]">__init__</span>(self):</div>
+<div class="text-[#d4d4d4]">        self.current_value = <span class="text-[#b5cea8]">88432.00</span></div>
+<div class="text-[#d4d4d4]"> </div>
+<div class="text-[#d4d4d4]">    <span class="text-[#569cd6]">async def</span> <span class="text-[#dcdcaa]">update_pulse</span>(self, agent_id):</div>
+<div class="text-[#d4d4d4]">        <span class="text-[#c586c0]">await</span> MonitoringEngine.validate(agent_id)</div>
+<div class="text-[#d4d4d4]">        <span class="text-[#6a9955]"># Monitoring agents and processing panic sector logic</span></div>
+<div class="text-[#d4d4d4]">        self.current_value += <span class="text-[#b5cea8]">0.01</span></div>
+<div class="text-[#d4d4d4]"> </div>
+<div class="text-[#d4d4d4]"><span class="text-[#dcdcaa]">@Sentry.approval_gate</span></div>
+<div class="text-[#d4d4d4]"><span class="text-[#569cd6]">async def</span> <span class="text-[#dcdcaa]">authorize_deploy</span>(request):</div>
+<div class="text-[#d4d4d4]">    return <span class="text-[#ce9178]">"Awaiting manual confirmation..."</span></div>
+<div class="text-[#d4d4d4]"> </div>
+<div class="text-[#d4d4d4]"><span class="text-[#6a9955]"># EOF</span></div>
+</div>
+<!-- Map Visualization Inset -->
+<div class="absolute bottom-12 left-12 w-96 h-64 rounded-xl border border-white/10 overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover grayscale opacity-40" data-alt="stylized vector world map with glowing data connection lines and digital nodes in amber and slate tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOSo0flBY6f4t2MlOzazrwx0D6Nj3jMY_6YhqmQel8k4QFhCDvnyW8rIQmt4v012r06qc_PdJ94PT-wDwAPLKzNjjG9uwZG6nw48jMHT87unEX8YWWoyPIWR1F9hEQagSbZ6Wj1Jd2fDf_XAo29dliuSq-evBuOzRUmEeixBJ4IhBtD1kKhkL7tr-AtBw4LG5-BHgWT3z4aQTurJGDTuSlSx3QO5MztjMjZvFzgEQRPmUB86oADKerChgeaYLQG8i3HXRjRp-bDA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1e1e1e] to-transparent"></div>
+</div>
+</main>
+<!-- SideNavBar (The Aurelian Ghost) -->
+<!-- Mapped from Shared Components JSON: style_bg_color, style_component_shape, style_shell_layout -->
+<aside class="fixed right-0 top-0 h-screen w-[300px] bg-stone-50/70 dark:bg-zinc-950/70 backdrop-blur-2xl border-l border-amber-500/20 glass-sidebar flex flex-col z-50 overflow-hidden">
+<!-- Header & Odometer Section -->
+<div class="p-6 pb-4 border-b border-outline-variant/20">
+<div class="flex items-center justify-between mb-4">
+<div class="flex flex-col">
+<span class="text-sm font-black tracking-widest uppercase text-stone-900 dark:text-stone-100">The Claude Sentry</span>
+<span class="text-[10px] font-mono text-stone-500 dark:text-zinc-500">Odometer: 88,432.00</span>
+</div>
+<div class="w-10 h-10 rounded-full border border-primary/20 p-0.5 bg-surface-container-lowest shadow-sm">
+<img class="w-full h-full rounded-full object-cover" data-alt="professional corporate headshot of a director in high-end minimalist lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV281JQmYIQZaCe4SMOEjmYaAJ1Klq2SZ53LDDykXleUwnoD0ACYpGpHdWvMCWOx4X6KiPckQda-r8qkSBDlpAwo4I3DYBZUA-T14MC_KjGC2nq2g6w7BzMt9ioVtxKlH5Oc4VZwP-KKZcRmeNQaVIljSLBjHw1szfbHFDG5zu6D-cdW2HMzVZ-NbE-LqeQzGbTEy8pRxcareuObKpb1lcjhsFQdo2YSAjMLW30jsizUw5S4k15SPevE2G8qWskJpTqpnWDaqfeg"/>
+</div>
+</div>
+<!-- Director's Odometer -->
+<div class="bg-zinc-900 rounded-lg p-4 flex flex-col items-center justify-center border border-amber-600/30 shadow-inner">
+<span class="text-[9px] font-mono text-amber-500/60 uppercase tracking-[0.2em] mb-1">System Revenue Pulse</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xs font-mono text-amber-500/80">$</span>
+<span class="text-2xl font-mono font-bold text-amber-500 tracking-tight">88,432.00</span>
+</div>
+</div>
+</div>
+<!-- Scrollable Agents List -->
+<div class="flex-grow overflow-y-auto no-scrollbar py-4 px-4 space-y-3">
+<div class="flex items-center justify-between px-2 mb-2">
+<h3 class="text-xs font-bold text-on-surface uppercase tracking-widest">Active Agents</h3>
+<span class="text-[10px] mono text-primary">12 LIVE</span>
+</div>
+<!-- Agent Item Loop (Mocking 12) -->
+<div class="space-y-2">
+<!-- Agent 1 -->
+<div class="group bg-surface-container-low hover:bg-surface-container transition-all duration-150 p-3 rounded-xl border border-outline-variant/10 cursor-pointer">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+</span>
+<span class="text-[11px] font-bold text-on-surface">VALKYRIE-01</span>
+</div>
+<span class="text-[9px] mono text-primary uppercase font-bold tracking-tighter">Director</span>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="flex-grow h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-amber-500 to-amber-200 w-[64%]"></div>
+</div>
+<span class="text-[9px] mono text-stone-500">64%</span>
+</div>
+</div>
+<!-- Agent 2 -->
+<div class="group bg-surface-container-low hover:bg-surface-container transition-all duration-150 p-3 rounded-xl border border-outline-variant/10 cursor-pointer">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="relative inline-flex rounded-full h-2 w-2 bg-stone-300"></span>
+</span>
+<span class="text-[11px] font-bold text-on-surface">SENTINEL-04</span>
+</div>
+<span class="text-[9px] mono text-stone-400 uppercase font-bold tracking-tighter">Monitor</span>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="flex-grow h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-stone-300 w-[12%]"></div>
+</div>
+<span class="text-[9px] mono text-stone-500">12%</span>
+</div>
+</div>
+<!-- Repeating items for agent count -->
+<div class="p-3 bg-surface-container-low/50 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+<span class="text-[11px] font-bold text-on-surface">RAVEN-09</span>
+</div>
+<div class="flex gap-2 items-center">
+<div class="w-8 h-3 flex items-end gap-[1px]">
+<div class="w-1 h-[20%] bg-amber-600"></div>
+<div class="w-1 h-[60%] bg-amber-600"></div>
+<div class="w-1 h-[40%] bg-amber-600"></div>
+<div class="w-1 h-[90%] bg-amber-600"></div>
+</div>
+<span class="text-[9px] mono text-stone-500">Agt</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low/50 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+<span class="text-[11px] font-bold text-on-surface">ORION-12</span>
+</div>
+<span class="text-[9px] mono text-stone-500">Agt</span>
+</div>
+<!-- Visual spacer for more agents -->
+<div class="flex flex-col gap-2 opacity-50">
+<div class="h-10 bg-surface-container-low rounded-xl"></div>
+<div class="h-10 bg-surface-container-low rounded-xl"></div>
+<div class="h-10 bg-surface-container-low rounded-xl"></div>
+<div class="h-10 bg-surface-container-low rounded-xl"></div>
+</div>
+</div>
+</div>
+<!-- Approval Gate Section -->
+<div class="px-4 py-6 bg-stone-100/50 dark:bg-zinc-900/50 border-t border-b border-amber-500/10">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-xs font-bold uppercase tracking-[0.15em] text-on-surface">Approval Gate</h4>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-amber-600">timer</span>
+<span class="text-xs font-mono font-bold text-amber-600">00:09</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-outline-variant/30" cx="32" cy="32" fill="transparent" r="30" stroke="currentColor" stroke-width="2"></circle>
+<circle class="text-amber-500" cx="32" cy="32" fill="transparent" r="30" stroke="currentColor" stroke-dasharray="188.5" stroke-dashoffset="18.85" stroke-width="2"></circle>
+</svg>
+<span class="text-sm font-mono font-black text-on-surface">10s</span>
+</div>
+<div class="grid grid-cols-2 gap-2 w-full">
+<button class="bg-primary hover:bg-primary-container text-on-primary py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all active:scale-[0.98] inner-glow">
+                        Approve
+                    </button>
+<button class="bg-surface-container-lowest border border-outline-variant/30 hover:bg-surface text-on-surface py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all active:scale-[0.98]">
+                        Reject
+                    </button>
+</div>
+</div>
+</div>
+<!-- Panic Sector (Fixed Bottom) -->
+<div class="p-6 space-y-4">
+<div class="flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-error text-lg" data-icon="emergency_home">emergency_home</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface">Panic Sector</span>
+</div>
+<button class="w-full bg-error hover:bg-[#a01616] text-white py-4 rounded-xl flex items-center justify-center gap-3 transition-all active:scale-95 shadow-lg group">
+<span class="material-symbols-outlined text-xl animate-pulse" data-icon="report_problem">report_problem</span>
+<span class="text-xs font-black uppercase tracking-[0.2em] mono">PANIC REVERT</span>
+</button>
+<div class="flex justify-between items-center px-2">
+<div class="flex items-center gap-2 text-stone-500 hover:text-on-surface transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="settings">settings</span>
+<span class="text-[10px] font-mono">System Config</span>
+</div>
+<span class="text-[10px] font-mono text-stone-400">v2.4.0-STABLE</span>
+</div>
+</div>
+</aside>
+<!-- Overlay Tooltip for Holographic Effect -->
+<div class="absolute top-1/2 left-[calc(100%-340px)] transform -translate-y-1/2 pointer-events-none z-[100] hidden md:block">
+<div class="bg-inverse-surface/85 backdrop-blur-md border border-primary-fixed-dim/20 px-4 py-2 rounded-lg shadow-2xl text-on-primary">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-mono text-primary-fixed-dim">GATE_REQUEST_084</span>
+</div>
+<div class="text-[11px] mono">Protocol: Alpha-Sentry</div>
+</div>
+</div>
+</div>
+</body></html>

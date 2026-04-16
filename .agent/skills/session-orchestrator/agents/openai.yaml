@@ -1,0 +1,20 @@
+interface:
+  display_name: "Session Orchestrator"
+  short_description: "Manages multiple Claude instances and distributes workload"
+  brand_color: "#6366F1"
+  default_prompt: "Distribute tasks across idle sessions and manage orchestrator loops"
+  icon: "server"
+  
+policy:
+  allow_implicit_invocation: true
+  allow_background_execution: true
+  timeout_seconds: 30
+
+capabilities:
+  - "launch-sessions"
+  - "pause-resume"
+  - "health-metrics"
+  - "workload-distribution"
+
+requirements:
+  - "local-os-process-management"

@@ -1,0 +1,21 @@
+interface:
+  display_name: "Panic Button"
+  short_description: "Atomic revert mechanism for AI-made changes"
+  brand_color: "#EF4444"
+  default_prompt: "Rollback all file operations and git commits orchestrated by Sentry recently"
+  icon: "exclamation-triangle"
+  
+policy:
+  allow_implicit_invocation: false
+  allow_background_execution: false
+  timeout_seconds: 60
+
+capabilities:
+  - "git-revert"
+  - "file-restore"
+  - "undo-the-undo-safety"
+  - "multi-session-pause"
+
+requirements:
+  - "git"
+  - "local-fs"

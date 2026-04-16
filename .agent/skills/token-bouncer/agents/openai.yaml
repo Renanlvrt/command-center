@@ -1,0 +1,19 @@
+interface:
+  display_name: "Token Bouncer"
+  short_description: "Local LLM preprocessing for image parsing and prompt optimization"
+  brand_color: "#10B981"
+  default_prompt: "Optimize input payload and summarize tokens before API request"
+  icon: "shield-check"
+  
+policy:
+  allow_implicit_invocation: true
+  allow_background_execution: false
+  timeout_seconds: 60
+
+capabilities:
+  - "image-ocr"
+  - "prompt-compression"
+  - "document-summarization"
+
+requirements:
+  - "local-llm-integration"

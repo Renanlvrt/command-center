@@ -1,0 +1,22 @@
+interface:
+  display_name: "Sentry Dashboard"
+  short_description: "Multi-session orchestration and monitoring overlay"
+  brand_color: "#1F2937"
+  default_prompt: "Monitor all Claude sessions, show token usage and health status"
+  icon: "monitor"
+  
+policy:
+  allow_implicit_invocation: true
+  allow_background_execution: true
+  timeout_seconds: 300
+
+capabilities:
+  - "sidebar-overlay"
+  - "multi-session-management"
+  - "real-time-monitoring"
+  - "hotkey-integration"
+
+requirements:
+  - "electron-runtime"
+  - "local-llm-integration"
+  - "sqlite-database"

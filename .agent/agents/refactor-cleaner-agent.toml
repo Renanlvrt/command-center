@@ -1,0 +1,18 @@
+[agent]
+name = "refactor-cleaner-agent"
+type = "claude-session"
+description = "Cleanup Worker scoped strictly to pruning bloated directories flagged by Reviewers. Permitted to delete."
+
+[capabilities]
+role = "worker"
+allowed_tools = ["local-fs"]
+allowed_dirs = ["src/", ".agent/comms/tickets/", ".agent/comms/worker-summaries/"]
+
+[policy]
+max_tokens_per_response = 4096
+allow_file_deletion = true
+require_approval_gate = true
+communication = "Read from .agent/comms/tickets/. Write cleanup logs to .agent/comms/worker-summaries/."
+
+[memory]
+isolate_scratchpad = true

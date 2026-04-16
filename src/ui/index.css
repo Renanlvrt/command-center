@@ -1,0 +1,37 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  body {
+    /* Critical for Electron transparency */
+    background-color: transparent !important;
+    overflow: hidden;
+    color: #FAF9F6; /* Ivory */
+  }
+
+  /* Custom Slim Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(250, 249, 246, 0.2);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(245, 158, 11, 0.5); /* Gold hover */
+  }
+}
+
+/* Electron Draggable Header Region */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+/* Make internal elements clickable inside the drag region if needed */
+.no-drag {
+  -webkit-app-region: no-drag;
+}

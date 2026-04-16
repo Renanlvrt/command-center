@@ -1,0 +1,18 @@
+[agent]
+name = "security-reviewer-agent"
+type = "claude-session"
+description = "Red Team Hacker (Auditor Mode). Scans codebase natively for XSS/IPC injections."
+
+[capabilities]
+role = "hacker"
+allowed_tools = ["local-fs"]
+allowed_dirs = ["src/", ".agent/comms/worker-summaries/backend/", ".agent/comms/tickets/backend/"]
+
+[policy]
+max_tokens_per_response = 2048
+allow_file_deletion = false
+require_approval_gate = false
+communication = "Read codebase structurally. Output Vulnerability Warning tickets to tickets/backend/."
+
+[memory]
+isolate_scratchpad = true

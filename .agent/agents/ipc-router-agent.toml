@@ -1,0 +1,18 @@
+[agent]
+name = "ipc-router-agent"
+type = "claude-session"
+description = "Worker scoped ONLY to managing IPC routes between Backend and UI."
+
+[capabilities]
+role = "worker"
+allowed_tools = ["local-fs"]
+allowed_dirs = ["src/shared/ipc/", ".agent/comms/tickets/backend/", ".agent/comms/worker-summaries/backend/"]
+
+[policy]
+max_tokens_per_response = 4096
+allow_file_deletion = false
+require_approval_gate = true
+communication = "Read from tickets/backend/. Write completing task logs to worker-summaries/backend/."
+
+[memory]
+isolate_scratchpad = true

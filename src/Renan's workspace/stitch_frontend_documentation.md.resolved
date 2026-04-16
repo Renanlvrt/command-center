@@ -1,0 +1,64 @@
+# 🎨 Claude Sentry: Frontend Vision & Stitch Prompt
+
+To build the "Ghost UI" for **The Claude Sentry**, use the following prompt and specifications with **Stitch**. This is designed to create a premium, translucent, always-on-top sidebar that feels like a futuristic developer HUD.
+
+## UI Design Concepts
+````carousel
+![Cyber-Obsidian Vision (v1)](file:///C:/Users/renan/.gemini/antigravity/brain/4f79c207-5366-4269-87df-fabcf8fd7998/claude_sentry_ghost_sidebar_v1_1776354647002.png)
+<!-- slide -->
+![Component Detail View (v2)](file:///C:/Users/renan/.gemini/antigravity/brain/4f79c207-5366-4269-87df-fabcf8fd7998/claude_sentry_ghost_sidebar_v2_detailed_1776354662360.png)
+<!-- slide -->
+![Glassmorphism Mastery (v3)](file:///C:/Users/renan/.gemini/antigravity/brain/4f79c207-5366-4269-87df-fabcf8fd7998/claude_sentry_ghost_sidebar_v3_glassmorphism_1776354676916.png)
+````
+
+---
+
+## 🛠️ The Stitch Prompt
+Copy and paste this entire block into Stitch:
+
+> **System Role:** You are a World-Class Frontend Architect specializing in Futuristic "Ghost UIs" and Developer HUDs.
+> 
+> **Project Goal:** Create a persistent, translucent React sidebar for "The Claude Sentry"—an AI orchestration command center.
+> 
+> **Tech Stack:** React 18, TypeScript, Tailwind CSS, Lucide-React Icons.
+> 
+> **Layout Requirements:**
+> - Fixed-width sidebar (300px), full screen height.
+> - Placed on the right edge of the desktop.
+> - **Translucency:** Background must use `backdrop-blur-xl` with 80% opacity dark obsidian (`bg-slate-900/80`). 
+> - Border: Thin, glowing 1px border on the left edge (`border-l border-white/10`).
+> 
+> **Core Components to Build:**
+> 1. **Executive Header:** Sleek "Sentry" logo with a 3-tier status indicator (Director: Online).
+> 2. **Session Odometer:** A glowing digital counter at the top for "Total Cost Today" in USD. Use a monospace font (e.g., JetBrains Mono) with a neon amber glow.
+> 3. **The Workforce (Session List):** A vertical list of agent cards. Each card must show:
+>    - Agent Role (e.g., "Frontend Engineer")
+>    - Status LED (Green Pulsing = Active, Yellow = Throttled)
+>    - Activity Bar: A thin, neon blue progress bar that pulses with "thinking" animations.
+> 4. **Health HUD:** Minimized sparklines or bars for CPU and Memory usage per agent. Use cyan for CPU and violet for Memory.
+> 5. **The Approval Gate (Priority Overlay):** A high-contrast modal that appears when a plan is ready. It features:
+>    - 3-sentence plan area.
+>    - Central 10-second countdown ring that shrinks/depletes.
+>    - [Approve] (Neon Green) and [Reject] (Neon Red) minimalist buttons.
+> 6. **The Panic Sector:** At the bottom, a prominent but safe "Panic Button" with a subtle red inner-glow.
+> 
+> **Aesthetic Polish:** Use glassmorphism, subtle gradients, and consistent padding. Avoid flat colors; use `shadow-2xl` and `ring-1 ring-white/5` for depth.
+
+---
+
+## 🔍 Search Terms for Inspiration
+If you want to pull more reference images or search the web for design patterns, use these terms:
+
+- **"Cyberpunk Glassmorphism Sidebar UI"**
+- **"Futuristic HUD Dashboard React"**
+- **"Glassy Dark Mode Sidebar Design"**
+- **"FUI (Futuristic User Interface) design trends 2025"**
+- **"Obsidian and Neon UI Palette"**
+- **"Translucent Sidebar Widget CSS"**
+
+## 💡 Pro-Tip for Stitch
+When Stitch generates the code, ensure you tell it that **all interactive elements must have unique, descriptive IDs**. This is critical for our backend orchestrator to target specific clicks for approvals and session management.
+
+> [!TIP]
+> Use the **V2 Detailed (Slide 2)** design for the individual health monitoring widgets—it captures the "Internal Agency" feel perfectly with clear metrics for each worker.
+

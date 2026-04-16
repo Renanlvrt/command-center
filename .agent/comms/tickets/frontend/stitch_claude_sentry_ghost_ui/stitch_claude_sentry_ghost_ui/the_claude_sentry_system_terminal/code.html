@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Claude Sentry - Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Space+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#d4af37",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "secondary-container": "#e2e2e5",
+                        "on-primary-container": "#554300",
+                        "tertiary": "#415ba4",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed": "#e2e2e5",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#27438a",
+                        "on-primary-fixed-variant": "#574500",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-bright": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline-variant": "#d0c5af",
+                        "surface-container": "#edeeef",
+                        "surface-variant": "#e1e3e4",
+                        "secondary": "#5d5e61",
+                        "surface-tint": "#735c00",
+                        "on-primary-fixed": "#241a00",
+                        "outline": "#7f7663",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1d",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface-variant": "#4d4635",
+                        "on-secondary-container": "#636467",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "inverse-primary": "#e9c349",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed-variant": "#454749",
+                        "primary": "#735c00",
+                        "on-tertiary-container": "#254188",
+                        "primary-fixed": "#ffe088",
+                        "on-tertiary-fixed": "#00174b",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#97b0ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "background": "#f8f9fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .data-text { font-family: 'JetBrains Mono', monospace; }
+        .brand-text { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased flex overflow-hidden">
+<!-- SideNavBar (The Anchor) -->
+<nav class="w-[300px] h-screen fixed left-0 top-0 border-r border-amber-500/20 bg-stone-50/70 dark:bg-zinc-900/70 backdrop-blur-2xl shadow-[0_0_40px_rgba(25,28,29,0.04)] flex flex-col h-full py-8 px-6 z-50">
+<!-- Header / Identity -->
+<div class="mb-12 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shrink-0 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-on-primary" data-icon="policy">policy</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold tracking-tighter text-stone-900 dark:text-stone-100 brand-text leading-tight">The Claude Sentry</h1>
+<span class="text-xs font-medium text-stone-500 dark:text-zinc-400">Operational Sentry</span>
+</div>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-500 dark:text-zinc-400 font-medium hover:bg-amber-50/50 dark:hover:bg-amber-900/20 transition-all duration-300 scale-98 active:opacity-80 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-sm">Orchestration</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-500 dark:text-zinc-400 font-medium hover:bg-amber-50/50 dark:hover:bg-amber-900/20 transition-all duration-300 scale-98 active:opacity-80 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="directions_boat">directions_boat</span>
+<span class="text-sm">Fleet</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-500 dark:text-zinc-400 font-medium hover:bg-amber-50/50 dark:hover:bg-amber-900/20 transition-all duration-300 scale-98 active:opacity-80 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="leaderboard">leaderboard</span>
+<span class="text-sm">Metrics</span>
+</a>
+<!-- Active State: Terminal -->
+<a class="flex items-center gap-4 py-3 rounded-xl bg-surface-container-low text-amber-700 dark:text-amber-400 font-bold border-r-2 border-amber-500 pr-4 pl-4 transition-all duration-300 scale-98 active:opacity-80 transition-transform relative overflow-hidden group" href="#">
+<!-- Subtle inner glow for active state -->
+<div class="absolute inset-0 border border-primary-fixed/30 rounded-xl pointer-events-none"></div>
+<span class="material-symbols-outlined text-lg" data-icon="terminal">terminal</span>
+<span class="text-sm z-10">Terminal</span>
+<!-- Abstract holographic active indicator -->
+<div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-primary/10 to-transparent pointer-events-none"></div>
+</a>
+</div>
+<!-- Terminal Widget (Injected into Sidebar as requested by prompt) -->
+<div class="mt-8 mb-8 p-4 rounded-xl bg-inverse-surface/85 backdrop-blur-md border border-outline-variant/20 shadow-[0_0_40px_rgba(25,28,29,0.08)] flex flex-col gap-3 h-48 relative overflow-hidden group">
+<div class="absolute inset-0 border border-primary-fixed-dim/30 rounded-xl pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center justify-between border-b border-surface/10 pb-2">
+<span class="text-[10px] uppercase tracking-widest text-primary-fixed-dim data-text">SYS_LOG :: LIVE</span>
+<div class="flex gap-1">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto overflow-x-hidden space-y-2 pr-2 custom-scrollbar">
+<div class="flex gap-2 text-xs data-text text-surface-dim">
+<span class="text-stone-500">14:02:11</span>
+<span class="text-primary-fixed">[INFO]</span>
+<span class="truncate">Connection established to node Alpha.</span>
+</div>
+<div class="flex gap-2 text-xs data-text text-surface-dim">
+<span class="text-stone-500">14:02:15</span>
+<span class="text-stone-400">[WARN]</span>
+<span class="truncate">Latency spike detected in region EU-W.</span>
+</div>
+<div class="flex gap-2 text-xs data-text text-surface-dim">
+<span class="text-stone-500">14:02:18</span>
+<span class="text-primary-fixed">[INFO]</span>
+<span class="truncate">Re-routing traffic protocol engaged.</span>
+</div>
+<div class="flex gap-2 text-xs data-text text-surface-dim">
+<span class="text-stone-500">14:02:22</span>
+<span class="text-stone-400">[WARN]</span>
+<span class="truncate">Awaiting telemetry confirmation...</span>
+</div>
+<div class="flex gap-2 text-xs data-text text-surface-dim">
+<span class="text-stone-500">14:02:25</span>
+<span class="text-primary-fixed">[INFO]</span>
+<span class="truncate">Status nominal. Awaiting input.</span>
+</div>
+</div>
+<div class="flex gap-2 items-center text-xs data-text text-primary-fixed mt-1 border-t border-surface/10 pt-2">
+<span>$</span>
+<span class="animate-pulse w-1.5 h-3.5 bg-primary-fixed inline-block"></span>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full mb-6 py-3 px-4 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary font-semibold text-sm shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-95 flex items-center justify-center gap-2">
+            Approval Sector
+        </button>
+<!-- Footer / Panic Sector -->
+<div class="border-t border-surface-variant/50 pt-6">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-error dark:text-red-400 font-medium hover:bg-error-container/50 transition-all duration-300 scale-98 active:opacity-80 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="report">report</span>
+<span class="text-sm">Panic Sector</span>
+</a>
+</div>
+</nav>
+<!-- Main Canvas (Ethereal Content Area) -->
+<main class="ml-[300px] flex-1 p-12 lg:p-24 relative overflow-y-auto">
+<!-- Ambient Background Glow -->
+<div class="absolute top-0 left-1/4 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<header class="mb-24 max-w-4xl">
+<h2 class="text-display-lg font-bold brand-text text-on-background mb-4 leading-none">Terminal Command</h2>
+<p class="text-body-md text-secondary max-w-2xl leading-relaxed">Direct access to the core operational matrix. All interactions are logged and audited via the Ethereal Architect protocols.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 max-w-7xl">
+<!-- Primary Terminal Canvas (Spans 8 cols) -->
+<div class="md:col-span-8 rounded-2xl bg-surface-container-lowest/70 backdrop-blur-2xl border border-outline-variant/20 shadow-[0_0_40px_rgba(25,28,29,0.04)] p-8 relative overflow-hidden flex flex-col h-[600px]">
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-low/50 to-transparent pointer-events-none"></div>
+<div class="flex items-center justify-between mb-8 relative z-10">
+<h3 class="text-lg font-semibold brand-text text-on-background flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+                        Main Console
+                    </h3>
+<div class="flex gap-2">
+<span class="w-3 h-3 rounded-full bg-error/80"></span>
+<span class="w-3 h-3 rounded-full bg-primary-container/80"></span>
+<span class="w-3 h-3 rounded-full bg-primary/80"></span>
+</div>
+</div>
+<div class="flex-1 bg-inverse-surface rounded-xl p-6 shadow-inner font-mono text-sm data-text text-surface-dim overflow-y-auto custom-scrollbar border border-outline-variant/10">
+<div class="mb-4 text-primary-fixed/80">
+                        ==================================================<br/>
+                        THE CLAUDE SENTRY v9.4.2 - SECURE CHANNEL<br/>
+                        ==================================================
+                    </div>
+<div class="space-y-2">
+<p><span class="text-stone-500">root@sentry:~#</span> initialize_scan --target all</p>
+<p class="text-stone-400">Scanning network topology...</p>
+<p class="text-stone-400">Node Alpha: Online (14ms)</p>
+<p class="text-stone-400">Node Beta: Online (22ms)</p>
+<p class="text-stone-400">Node Gamma: Offline (Timeout)</p>
+<p class="text-error">WARN: Sector Gamma isolated. Investigating.</p>
+<p><span class="text-stone-500">root@sentry:~#</span> fetch_logs --node gamma --tail 50</p>
+<p class="text-stone-400">Retrieving logs... [||||||||||] 100%</p>
+<p class="text-stone-400">Parsing data streams...</p>
+<p class="text-primary-fixed">ANALYSIS: Power fluctuation detected at 04:22 UTC.</p>
+<p><span class="text-stone-500">root@sentry:~#</span> <span class="animate-pulse inline-block w-2 h-4 bg-primary-fixed ml-1 align-middle"></span></p>
+</div>
+</div>
+</div>
+<!-- Side Panel (Spans 4 cols) -->
+<div class="md:col-span-4 flex flex-col gap-8">
+<!-- System Status Card -->
+<div class="rounded-2xl bg-surface-container-lowest/70 backdrop-blur-2xl border border-outline-variant/20 shadow-[0_0_40px_rgba(25,28,29,0.04)] p-6 relative overflow-hidden">
+<h4 class="text-sm font-semibold text-secondary mb-6 uppercase tracking-wider">System Integrity</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2 text-xs data-text">
+<span class="text-on-surface">Core Temp</span>
+<span class="text-primary">42°C</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[42%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2 text-xs data-text">
+<span class="text-on-surface">Memory Load</span>
+<span class="text-primary">78%</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[78%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2 text-xs data-text">
+<span class="text-on-surface">Network Traffic</span>
+<span class="text-primary">1.2 TB/s</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[65%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Abstract Visualizer Card -->
+<div class="rounded-2xl bg-surface-container-low p-6 border border-outline-variant/20 flex-1 flex flex-col relative overflow-hidden group">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiNkNGFmMzciIGZpbGwtb3BhY2l0eT0iMC4yIi8+PC9zdmc+')] opacity-50"></div>
+<h4 class="text-sm font-semibold text-secondary mb-4 uppercase tracking-wider relative z-10">Sector Map</h4>
+<div class="flex-1 relative rounded-xl bg-inverse-surface/10 overflow-hidden flex items-center justify-center border border-outline-variant/10">
+<!-- Decorative abstract representation of a map -->
+<div class="w-32 h-32 rounded-full border border-primary/20 absolute flex items-center justify-center">
+<div class="w-24 h-24 rounded-full border border-primary/40 flex items-center justify-center">
+<div class="w-16 h-16 rounded-full border border-primary-container/60 bg-primary/5"></div>
+</div>
+</div>
+<!-- Blips -->
+<div class="w-2 h-2 rounded-full bg-primary absolute top-1/4 left-1/4 shadow-[0_0_10px_rgba(212,175,55,0.8)] animate-pulse"></div>
+<div class="w-2 h-2 rounded-full bg-primary-container absolute bottom-1/3 right-1/4 shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
+<div class="w-2 h-2 rounded-full bg-error absolute top-1/3 right-1/3 shadow-[0_0_10px_rgba(186,26,26,0.8)] animate-ping"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.6);
+        }
+    </style>
+</body></html>
